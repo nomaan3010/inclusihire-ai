@@ -152,7 +152,9 @@ with st.sidebar:
         storage.sign_out()
         st.rerun()
 
-api_key = get_key()
+entered_api_key = st.sidebar.text_input("Gemini API key", type="password", key="gemini_api_key_input", help="Used only for this session. Configure GEMINI_API_KEY in Streamlit Secrets for a persistent setup.")
+api_key = entered_api_key.strip() or get_key()
+st.sidebar.caption("API key available" if api_key else "API key required to run live audits")
 if page == "Overview":
     st.title("Your hiring workspace")
     st.write("A clear view of your job-description reviews and recent activity.")
