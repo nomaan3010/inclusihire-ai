@@ -32,7 +32,7 @@ Configure Supabase Auth's Site URL and redirect URLs to the final Streamlit app 
 
 ## Database
 
-The tenant foundation is in `supabase/migrations/202612220001_create_multitenant_audit_foundation.sql`. It creates companies, memberships and audit reports, with row-level security enabled and company membership checks on every audit query. The database is a separate project from Star Vision Fiber Optics.
+The tenant schema and applied database migrations are recorded under `supabase/migrations/` using the exact migration versions already applied to the separate InclusiHire project. They create companies, memberships and audit reports, enable row-level security, and scope audit access to company membership. The database is a separate project from Star Vision Fiber Optics.
 
 ## Privacy and responsible use
 
