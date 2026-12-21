@@ -27,6 +27,7 @@ create table if not exists public.audit_reports (
   clarity_score integer not null check (clarity_score between 0 and 100),
   created_at timestamptz not null default now()
 );
+create index if not exists companies_owner_user_id_idx on public.companies(owner_user_id);
 create index if not exists memberships_user_idx on public.memberships(user_id);
 create index if not exists audit_reports_company_created_idx on public.audit_reports(company_id,created_at desc);
 create index if not exists audit_reports_created_by_idx on public.audit_reports(created_by);
