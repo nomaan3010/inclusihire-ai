@@ -80,7 +80,7 @@ def list_companies():
 def create_company(name: str):
     client = client_for_session()
     user_id = st.session_state.user_id
-    company = client.table("companies").insert({"name": name.strip(), "owner_user_id": user_id}).execute().data[0]
+    company = client.table("companies").insert({"name": name.strip(), "owner_user_id": user_id}).select("id,name").execute().data[0]
     client.table("memberships").insert({
         "company_id": company["id"], "user_id": user_id, "role": "company_admin"
     }).execute()
