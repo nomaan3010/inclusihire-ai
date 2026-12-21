@@ -5,7 +5,7 @@ import { Building2, FileSearch, LogOut, Plus, ShieldCheck } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { createWorkspace, signOut } from "./actions";
 export const metadata:Metadata={title:"Workspace"};
-type Membership={role:string;companies:{id:string;name:string}|null};
+type Membership={role:string;companies:{id:string;name:string}[]|null};
 export default async function DashboardPage({searchParams}:{searchParams:Promise<{error?:string}>}) {
   const params=await searchParams;
   const supabase=await createClient();
@@ -13,7 +13,7 @@ export default async function DashboardPage({searchParams}:{searchParams:Promise
   if(!user) redirect("/login");
   const {data:memberships,error:membershipError}=await supabase.from("memberships").select("role,companies(id,name)").order("created_at",{ascending:true});
   const workspaces=(memberships||[]) as Membership[];
-  const companies=workspaces.map(item=>item.companies).filter((item):item is {id:string;name:string}=>Boolean(item));
+  const companies=workspaces.flatMap(item=>item.companies||[]);
   const ids=companies.map(company=>company.id);
   let audits:{id:string;role_title:string;inclusivity_score:number;clarity_score:number;created_at:string}[]=[];
   if(ids.length) {
