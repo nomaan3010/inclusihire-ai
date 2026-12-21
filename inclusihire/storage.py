@@ -104,7 +104,7 @@ def save_audit(company_id: str, role_title: str, seniority: str, source_text: st
 
 def list_audits(company_id: str, limit: int = 100):
     return client_for_session().table("audit_reports").select(
-        "id,role_title,seniority,inclusivity_score,clarity_score,created_at,result,source_text"
+        "id,role_title,seniority,inclusivity_score,clarity_score,created_at,result"
     ).eq("company_id", company_id).order("created_at", desc=True).limit(limit).execute().data or []
 
 
