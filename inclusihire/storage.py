@@ -6,8 +6,8 @@ from supabase import Client, create_client
 
 def _settings():
     try:
-        url = st.secrets.get("SUPABASE_URL", "") or os.getenv("SUPABASE_URL", "")
-        key = st.secrets.get("SUPABASE_PUBLISHABLE_KEY", "") or os.getenv("SUPABASE_PUBLISHABLE_KEY", "")
+        url = st.secrets.get("SUPABASE_URL", "") or os.getenv("SUPABASE_URL", "") or "https://xwnmxwexajxvryztpbdk.supabase.co"
+        key = st.secrets.get("SUPABASE_PUBLISHABLE_KEY", "") or os.getenv("SUPABASE_PUBLISHABLE_KEY", "") or "sb_publishable__3nHONFtVFLgf_7IRjlMZA_QUl0AAFA"
     except Exception:
         url = os.getenv("SUPABASE_URL", "")
         key = os.getenv("SUPABASE_PUBLISHABLE_KEY", "")
