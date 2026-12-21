@@ -78,7 +78,6 @@ def analyze_job_description(api_key: str, job_description: str, seniority: str) 
                             system_instruction=SYSTEM_INSTRUCTIONS,
                             response_mime_type="application/json",
                             response_json_schema=AuditResult.model_json_schema(),
-                            temperature=0.2,
                             max_output_tokens=8192,
                         ),
                     )
