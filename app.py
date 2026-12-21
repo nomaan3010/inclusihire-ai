@@ -1,4 +1,6 @@
 """InclusiHire AI — secure, company-scoped hiring intelligence workspace."""
+import csv
+import io
 import logging
 import os
 from datetime import datetime
@@ -128,6 +130,11 @@ if selected not in company_lookup and company_options:
     selected = company_options[0]
 selected = st.sidebar.selectbox("WORKSPACE", company_options, index=company_options.index(selected) if selected in company_options else 0)
 company_id, company_role = company_lookup[selected]
+previous_company_id = st.session_state.get("company_id")
+if previous_company_id and previous_company_id != company_id:
+    st.session_state.pop("audit_result", None)
+    st.session_state.pop("audit_source", None)
+    st.session_state.pop("jd", None)
 st.session_state.company_id = company_id
 st.session_state.company_name = selected
 st.session_state.company_role = company_role
@@ -179,6 +186,12 @@ elif page == "Audit history":
     if not records:
         st.info("No saved audits yet.")
     else:
+        csv_buffer = io.StringIO()
+        writer = csv.DictWriter(csv_buffer, fieldnames=["id", "role_title", "seniority", "inclusivity_score", "clarity_score", "created_at"])
+        writer.writeheader()
+        writer.writerows([{k: row.get(k) for k in writer.fieldnames} for row in records])
+        st.download_button("Export history as CSV for Google Sheets", csv_buffer.getvalue(), file_name="inclusihire-audit-history.csv", mime="text/csv")
+        st.caption("This export is designed for manual import into Google Sheets. It contains summary fields, not the original job-description text.")
         search = st.text_input("Search by role title")
         filtered = [r for r in records if search.casefold() in r["role_title"].casefold()]
         for item in filtered:
