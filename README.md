@@ -16,17 +16,14 @@ An AI-assisted job-description review workspace for HR teams. It identifies pote
 
 1. Use Python 3.11.
 2. Install dependencies: `pip install -r requirements.txt`.
-3. Configure environment variables (or Streamlit Secrets):
-   - `GEMINI_API_KEY`
-   - `SUPABASE_URL`
-   - `SUPABASE_PUBLISHABLE_KEY`
+3. Configure `GEMINI_API_KEY` in environment variables or Streamlit Secrets. The new InclusiHire Supabase URL and publishable key are configured as public application settings; they can be overridden with environment variables if needed.
 4. Run `streamlit run app.py`.
 
 Never put a Supabase service-role key in this app. The client uses a publishable key and authenticated user sessions; row-level security controls company data access.
 
 ## Streamlit Community Cloud
 
-Choose repository `nomaan3010/inclusihire-ai`, branch `platform-foundation`, and main file `app.py`. Add the three secrets above in the app's Secrets settings. Use the publishable key from the separate InclusiHire Supabase project.
+Choose repository `nomaan3010/inclusihire-ai`, branch `platform-foundation`, and main file `app.py`. Add the existing `GEMINI_API_KEY` in the app's Secrets settings. The app is preconfigured to use its separate InclusiHire Supabase project with a publishable key; no service-role key is used.
 
 Configure Supabase Auth's Site URL and redirect URLs to the final Streamlit app URL before enabling email confirmation for production. Test sign-up, email confirmation, sign-in and sign-out after deployment.
 
