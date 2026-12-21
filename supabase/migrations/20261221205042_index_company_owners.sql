@@ -1,0 +1,1 @@
+create index if not exists companies_owner_user_id_idx on public.companies(owner_user_id);
